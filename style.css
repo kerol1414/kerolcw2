@@ -1,0 +1,200 @@
+/* 1. FONT IMPORT - Essential for the 'Gaming' look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Orbitron:wght@500;900&display=swap');
+
+/* 2. ROOT VARIABLES - Control your colors here */
+:root {
+    --bg-dark: #0b0e14;        /* Deep Space Black */
+    --card-bg: #161b22;      /* Slate Grey Card */
+    --accent-neon: #00f2ff;   /* Electric Cyan */
+    --accent-purple: #7000ff; /* Gaming Purple */
+    --text-main: #e6edf3;     /* Off-white text */
+    --disclaimer-bg: #ff3e3e; /* Urgent Red for Legal */
+}
+
+/* 3. CORE BODY - This fixes the 'Blank' background problem */
+html, body {
+    background-color: var(--bg-dark) !important; /* Forces the black background */
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* 4. EDUCATIONAL DISCLAIMER BAR */
+#edu-disclaimer {
+    background: var(--disclaimer-bg);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1001;
+}
+
+/* 5. NAVIGATION */
+header {
+    background: rgba(11, 14, 20, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    border-bottom: 1px solid #30363d;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { 
+    font-family: 'Orbitron', sans-serif; 
+    font-size: 1.5rem; 
+    color: white;
+}
+.logo span { color: var(--accent-neon); }
+
+#cart-btn {
+    background: var(--accent-purple);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* 6. PRODUCT CARDS */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 50px 5%;
+}
+
+.product-card {
+    background: var(--card-bg);
+    border: 1px solid #30363d;
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    border-color: var(--accent-neon);
+    transform: translateY(-5px);
+}
+
+.product-card h3 { font-family: 'Orbitron', sans-serif; margin: 10px 0; }
+.tag { color: var(--accent-neon); font-size: 0.7rem; font-weight: bold; text-transform: uppercase; }
+.price { color: white; font-size: 1.4rem; font-family: 'Orbitron', sans-serif; display: block; margin: 10px 0; }
+
+.product-card button {
+    background: transparent;
+    border: 1px solid var(--accent-neon);
+    color: var(--accent-neon);
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.product-card button:hover {
+    background: var(--accent-neon);
+    color: var(--bg-dark);
+}
+
+/* 7. MODAL SYSTEM - Centered and Visible */
+.modal {
+    display: none; /* Controlled by JS */
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 30px;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 15px;
+    border: 1px solid var(--accent-purple);
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+}
+
+/* 8. CHECKOUT SECTION */
+.ethical-check {
+    background: #0d1117;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 20px 0;
+    font-size: 0.8rem;
+}
+
+.disabled-btn {
+    background: linear-gradient(45deg, #444, #222);
+    color: #aaa;
+    border: 1px solid #555;
+    padding: 15px;
+    width: 100%;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+}
+
+#checkout-msg {
+    display: none; /* Triggered by JS */
+    color: #ff3e3e;
+    border: 1px solid #ff3e3e;
+    padding: 10px;
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Container to enforce uniform size */
+.product-image-container {
+    width: 100%;
+    height: 200px; /* Adjust this to make images taller or shorter */
+    overflow: hidden; /* Crops anything that overflows the box */
+    border: 2px solid #30363d; /* Default border */
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: #000; /* Background color shows if image is loading */
+}
+
+/* The actual image inside the container */
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* CRITICAL: This crops the image to fill the box without stretching */
+    object-position: center; /* Ensures the center of the component is visible */
+    display: block;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hover effect: Glow and Zoom */
+.product-card:hover .product-image-container {
+    border-color: var(--accent-neon); /* Neon border appears on hover */
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.1); /* Subtle zoom effect */
+}
